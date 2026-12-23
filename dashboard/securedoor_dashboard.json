@@ -104,8 +104,8 @@
             "type": "frser-sqlite-datasource",
             "uid": "securedoor"
           },
-          "rawQueryText": "SELECT COALESCE((SELECT door_state FROM door_status WHERE device_id='door01' ORDER BY timestamp DESC,status_id DESC LIMIT 1),'UNKNOWN') AS value",
-          "queryText": "SELECT COALESCE((SELECT door_state FROM door_status WHERE device_id='door01' ORDER BY timestamp DESC,status_id DESC LIMIT 1),'UNKNOWN') AS value",
+          "rawQueryText": "SELECT COALESCE((SELECT door_state FROM (SELECT timestamp,door_state FROM sensor_history WHERE device_id='door01' UNION ALL SELECT timestamp,door_state FROM door_heartbeat WHERE device_id='door01') ORDER BY timestamp DESC LIMIT 1),'UNKNOWN') AS value",
+          "queryText": "SELECT COALESCE((SELECT door_state FROM (SELECT timestamp,door_state FROM sensor_history WHERE device_id='door01' UNION ALL SELECT timestamp,door_state FROM door_heartbeat WHERE device_id='door01') ORDER BY timestamp DESC LIMIT 1),'UNKNOWN') AS value",
           "timeColumns": [],
           "queryType": "table"
         }
@@ -215,7 +215,7 @@
     },
     {
       "id": 3,
-      "title": "Heartbeat \u00b7 60 s",
+      "title": "Device · last reported",
       "type": "stat",
       "datasource": {
         "type": "frser-sqlite-datasource",
@@ -308,8 +308,8 @@
             "type": "frser-sqlite-datasource",
             "uid": "securedoor"
           },
-          "rawQueryText": "SELECT CASE WHEN count(*)=0 THEN 'UNKNOWN' WHEN julianday(timestamp)>=julianday('now','-60 seconds') THEN 'ONLINE' ELSE 'OFFLINE' END AS value FROM device_health WHERE device_id='door01'",
-          "queryText": "SELECT CASE WHEN count(*)=0 THEN 'UNKNOWN' WHEN julianday(timestamp)>=julianday('now','-60 seconds') THEN 'ONLINE' ELSE 'OFFLINE' END AS value FROM device_health WHERE device_id='door01'",
+          "rawQueryText": "SELECT COALESCE((SELECT state FROM mqtt_presence WHERE device_id='door01'), (SELECT CASE WHEN count(*)=0 THEN 'UNKNOWN' WHEN julianday(timestamp)>=julianday('now','-60 seconds') THEN 'ONLINE' ELSE 'OFFLINE' END AS value FROM device_health WHERE device_id='door01')) AS value",
+          "queryText": "SELECT COALESCE((SELECT state FROM mqtt_presence WHERE device_id='door01'), (SELECT CASE WHEN count(*)=0 THEN 'UNKNOWN' WHEN julianday(timestamp)>=julianday('now','-60 seconds') THEN 'ONLINE' ELSE 'OFFLINE' END AS value FROM device_health WHERE device_id='door01')) AS value",
           "timeColumns": [],
           "queryType": "table"
         }
@@ -410,8 +410,8 @@
             "type": "frser-sqlite-datasource",
             "uid": "securedoor"
           },
-          "rawQueryText": "SELECT COALESCE((SELECT CASE event_type WHEN 'LOCKOUT_STARTED' THEN 'ACTIVE' ELSE 'NORMAL' END FROM security_events WHERE device_id='door01' AND event_type IN ('LOCKOUT_STARTED','LOCKOUT_ENDED') ORDER BY timestamp DESC,rowid DESC LIMIT 1),'UNKNOWN') AS value",
-          "queryText": "SELECT COALESCE((SELECT CASE event_type WHEN 'LOCKOUT_STARTED' THEN 'ACTIVE' ELSE 'NORMAL' END FROM security_events WHERE device_id='door01' AND event_type IN ('LOCKOUT_STARTED','LOCKOUT_ENDED') ORDER BY timestamp DESC,rowid DESC LIMIT 1),'UNKNOWN') AS value",
+          "rawQueryText": "SELECT CASE WHEN EXISTS(SELECT 1 FROM access_policy_state WHERE device_id='door01' AND locked_until>(julianday('now')-2440587.5)*86400) THEN 'ACTIVE' ELSE COALESCE((SELECT state FROM (SELECT timestamp,CASE WHEN active=1 THEN 'ACTIVE' ELSE 'NORMAL' END AS state FROM door_heartbeat WHERE device_id='door01' UNION ALL SELECT timestamp,CASE event_type WHEN 'LOCKOUT_STARTED' THEN 'ACTIVE' ELSE 'NORMAL' END FROM security_events WHERE device_id='door01' AND event_type IN ('LOCKOUT_STARTED','LOCKOUT_ENDED')) ORDER BY timestamp DESC LIMIT 1),'UNKNOWN') END AS value",
+          "queryText": "SELECT CASE WHEN EXISTS(SELECT 1 FROM access_policy_state WHERE device_id='door01' AND locked_until>(julianday('now')-2440587.5)*86400) THEN 'ACTIVE' ELSE COALESCE((SELECT state FROM (SELECT timestamp,CASE WHEN active=1 THEN 'ACTIVE' ELSE 'NORMAL' END AS state FROM door_heartbeat WHERE device_id='door01' UNION ALL SELECT timestamp,CASE event_type WHEN 'LOCKOUT_STARTED' THEN 'ACTIVE' ELSE 'NORMAL' END FROM security_events WHERE device_id='door01' AND event_type IN ('LOCKOUT_STARTED','LOCKOUT_ENDED')) ORDER BY timestamp DESC LIMIT 1),'UNKNOWN') END AS value",
           "timeColumns": [],
           "queryType": "table"
         }
@@ -1049,8 +1049,47 @@
             "type": "frser-sqlite-datasource",
             "uid": "securedoor"
           },
-          "rawQueryText": "SELECT timestamp AS UTC,door_state AS Door,lock_state AS Lock,event_id AS Event FROM door_status WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,status_id DESC LIMIT 20",
-          "queryText": "SELECT timestamp AS UTC,door_state AS Door,lock_state AS Lock,event_id AS Event FROM door_status WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,status_id DESC LIMIT 20",
+          "rawQueryText": "SELECT timestamp AS UTC,door_state AS Door,lock_state AS Lock,forced AS Forced,event_id AS Event FROM sensor_history WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,event_id DESC LIMIT 20",
+          "queryText": "SELECT timestamp AS UTC,door_state AS Door,lock_state AS Lock,forced AS Forced,event_id AS Event FROM sensor_history WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,event_id DESC LIMIT 20",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Allowed cards \u00b7 Door 01",
+      "type": "table",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 7
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT username AS Card, role AS Role, created_at AS \"Registered UTC\" FROM users WHERE is_active=1 ORDER BY user_id",
+          "queryText": "SELECT username AS Card, role AS Role, created_at AS \"Registered UTC\" FROM users WHERE is_active=1 ORDER BY user_id",
           "timeColumns": [],
           "queryType": "table"
         }

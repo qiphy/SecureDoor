@@ -43,4 +43,33 @@ CREATE TABLE IF NOT EXISTS device_health (
 CREATE INDEX IF NOT EXISTS scans ON access_logs(device_id,timestamp);
 CREATE INDEX IF NOT EXISTS states ON door_status(device_id,timestamp);
 CREATE INDEX IF NOT EXISTS incidents ON security_events(device_id,timestamp);
+CREATE TABLE IF NOT EXISTS mqtt_presence (
+ device_id TEXT PRIMARY KEY NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('ONLINE','OFFLINE')),
+ received_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reed_events (
+ event_id TEXT PRIMARY KEY NOT NULL,
+ timestamp TEXT NOT NULL,
+ device_id TEXT NOT NULL,
+ door_state TEXT NOT NULL CHECK(door_state IN ('OPEN','CLOSED')),
+ forced INTEGER NOT NULL CHECK(forced IN (0,1))
+);
+CREATE INDEX IF NOT EXISTS reed_times ON reed_events(device_id,timestamp);
+CREATE TABLE IF NOT EXISTS door_heartbeat (
+ device_id TEXT PRIMARY KEY NOT NULL,
+ timestamp TEXT NOT NULL,
+ door_state TEXT NOT NULL,
+ lock_state TEXT NOT NULL,
+ active INTEGER NOT NULL CHECK(active IN (0,1))
+);
+CREATE VIEW IF NOT EXISTS sensor_history AS
+ SELECT timestamp, device_id, door_state, lock_state, event_id, NULL AS forced FROM door_status
+ UNION ALL
+ SELECT timestamp, device_id, door_state, NULL, event_id, forced FROM reed_events;
+CREATE TABLE IF NOT EXISTS access_policy_state (
+ device_id TEXT PRIMARY KEY NOT NULL,
+ failures INTEGER NOT NULL CHECK(failures BETWEEN 0 AND 5),
+ locked_until REAL NOT NULL
+);
 COMMIT;

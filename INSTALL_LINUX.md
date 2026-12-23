@@ -139,3 +139,9 @@ sqlite3 -readonly -header .local/securedoor.db < database/queries.sql
 Press **Ctrl+C** in the terminals running Grafana, the simulator, the logger and any SSH tunnel. Data remains on disk. Repeat step 4 for the demo or step 6 for live logging after a reboot.
 
 If port 3300 is busy, run `ss -ltnp 'sport = :3300'` on the affected machine. If you see a Homebrew error, repeat the launcher command with `GRAFANA_HOME=/usr/share/grafana`. If panels show a missing plugin, check the Linux executable in step 3 and restart the project launcher.
+
+### Pi with the door-01 firmware
+
+Run `.venv/bin/python -m database.init_db` to add the presence table to an existing live database. For an existing demo database add `--db .local/demo.db`. Set `MQTT_DOOR01_PRESENCE=1` in the logger environment to subscribe to `door/01/status`. The dashboard uses the last reported online/offline state for door01 when present, otherwise it uses the 60-second heartbeat. A retained state can go stale if the broker or logger goes down. Access and lock events still require the standard integration contract.
+
+For a broker on the Pi already serving plain MQTT, the logger accepts `MQTT_LOCAL_PLAINTEXT=1` only with `MQTT_HOST=127.0.0.1` and defaults to port 1883. Keep MQTT_USER and MQTT_PASSWORD configured. This leaves the device-to-broker connection unchanged. TLS remains the default for other installations.

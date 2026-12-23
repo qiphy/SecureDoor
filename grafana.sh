@@ -13,4 +13,7 @@ export GF_ANALYTICS_REPORTING_ENABLED=false GF_PLUGINS_PREINSTALL_DISABLED=true
 export GF_AUTH_ANONYMOUS_ENABLED=false GF_USERS_ALLOW_SIGN_UP=false
 test -f .local/admin-password || openssl rand -hex 20 > .local/admin-password
 export GF_SECURITY_ADMIN_PASSWORD="$(cat .local/admin-password)"
+if [ -n "${GRAFANA_HOME:-}" ] && [ -x "$GRAFANA_HOME/bin/grafana" ]; then
+    PATH="$GRAFANA_HOME/bin:$PATH"
+fi
 exec grafana server --homepath "${GRAFANA_HOME:-$(brew --prefix grafana)/share/grafana}"
