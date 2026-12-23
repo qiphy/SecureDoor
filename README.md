@@ -1,5 +1,7 @@
 # SecureDoor | NET3054
 
+[Linux installation and startup guide](INSTALL_LINUX.md) · Raspberry Pi OS, Debian and Ubuntu
+
 Oh Kuan Qi · Database and Cloud Lead · Due 5 January 2027
 
 [Task list](TASKS.md) · [Report and ERD](docs/report.md) · [Integration contract](docs/integration.md) · [Dashboard JSON](dashboard/securedoor_dashboard.json)
