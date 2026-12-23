@@ -1,4 +1,30 @@
-# Proposed publisher contract
+# ESP32 door controller and Linux monitoring
+
+The group plans to connect all door hardware to the ESP32. The lecturer previously requested removal of the ESP32. Confirm that the revised equipment choice is permitted before treating this as the submission design.
+
+```text
+RC522 + reed switch → ESP32 (door01) → SG90 servo, RGB LED and buzzer
+                          ↓ Wi-Fi, MQTT over TLS on port 8883
+                     Mosquitto → Python logger → SQLite ← Grafana
+```
+
+The proposed Linux host runs the logger, SQLite and Grafana. Mosquitto can run there or on a separate team host. Use the broker's network hostname on the ESP32. The Linux installation guide covers the monitoring software. Firmware deployment is separate.
+
+## Signal assignments from the three-page wiring plan
+
+| Component | ESP32 GPIO | What the logger receives |
+|---|---|---|
+| RC522 | RST 22, SDA/SS 5, SCK 18, MOSI 23, MISO 19 | One access decision per scan, including blocked attempts |
+| Reed module | D0 27 | Physical OPEN or CLOSED after checking the module polarity |
+| SG90 | Signal 13 | Commanded LOCKED or UNLOCKED state |
+| RGB LED | Green 25, red 26, both active low per page 2 | Local feedback only |
+| Buzzer | Signal 33 | Local feedback only |
+
+**Power checks before connecting hardware.** Page 2 specifies 3.3 V for the buzzer supply and page 3 shows 5 V. Verify the actual module rating before powering it. Verify the servo supply polarity independently of the USB wire colours shown in the diagram.
+
+The reed switch measures door position. The diagram shows no independent bolt sensor, so the dashboard lock value represents the last servo command. Publish a status snapshot on boot and reconnection, and when either value changes. During testing, check that commanding an unlock with the door still shut records CLOSED and UNLOCKED together.
+
+## Proposed publisher contract
 
 Kyle should confirm broker DNS, CA, ACLs, approved equipment and whether the demonstration requires two devices. Hany should confirm door01, send an initial state and publish both sensor and lock values on every change. Shan Jie owns authorisation, failure resets, identifier protection and lockout timing. The logger records decisions and never operates the servo.
 

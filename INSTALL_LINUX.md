@@ -2,6 +2,8 @@
 
 Use this guide for **64-bit Raspberry Pi OS Bookworm or newer, Debian 12+ or Ubuntu 24.04+** with Bash and sudo access. The local demo needs no RFID hardware or MQTT broker. Live logging needs the team's TLS broker.
 
+The [ESP32 wiring and MQTT plan](docs/integration.md) assigns the sensors and actuators to the door controller. These commands install the monitoring software on the Linux host.
+
 ## 1. Prepare the project
 
 Copy the SecureDoor source folder to `~/SecureDoor` on Linux. Include `database/`, `dashboard/`, `provisioning/`, `tests/`, `requirements.txt` and `grafana.sh`. Leave behind the Mac's `.venv/` and `.local/` directories. Linux will create its own environment, databases and dashboard password.
