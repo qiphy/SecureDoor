@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: SecureDoor
+    type: file
+    options:
+      path: $DASHBOARD_DIR

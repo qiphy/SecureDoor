@@ -1,0 +1,11 @@
+.local/
+.venv/
+.env*
+__pycache__/
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.crt
+*.log
+.DS_Store

@@ -1,0 +1,12 @@
+apiVersion: 1
+datasources:
+  - name: SecureDoor
+    uid: securedoor
+    type: frser-sqlite-datasource
+    access: proxy
+    editable: false
+    jsonData:
+      path: $SECUREDOOR_DB
+      pathPrefix: 'file:'
+      pathOptions: 'mode=ro&_pragma=query_only(1)'
+      attachLimit: 0

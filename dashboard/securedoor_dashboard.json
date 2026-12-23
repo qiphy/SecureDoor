@@ -1,0 +1,1060 @@
+{
+  "uid": "securedoor",
+  "title": "SecureDoor \u00b7 Door 01",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "utc",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Door \u00b7 last known",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "CLOSED": {
+                  "text": "CLOSED",
+                  "color": "green",
+                  "index": 0
+                },
+                "OPEN": {
+                  "text": "OPEN",
+                  "color": "orange",
+                  "index": 1
+                },
+                "LOCKED": {
+                  "text": "LOCKED",
+                  "color": "green",
+                  "index": 2
+                },
+                "UNLOCKED": {
+                  "text": "UNLOCKED",
+                  "color": "orange",
+                  "index": 3
+                },
+                "NORMAL": {
+                  "text": "NORMAL",
+                  "color": "green",
+                  "index": 4
+                },
+                "ACTIVE": {
+                  "text": "ACTIVE",
+                  "color": "red",
+                  "index": 5
+                },
+                "ONLINE": {
+                  "text": "ONLINE",
+                  "color": "green",
+                  "index": 6
+                },
+                "OFFLINE": {
+                  "text": "OFFLINE",
+                  "color": "red",
+                  "index": 7
+                },
+                "UNKNOWN": {
+                  "text": "UNKNOWN",
+                  "color": "gray",
+                  "index": 8
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT COALESCE((SELECT door_state FROM door_status WHERE device_id='door01' ORDER BY timestamp DESC,status_id DESC LIMIT 1),'UNKNOWN') AS value",
+          "queryText": "SELECT COALESCE((SELECT door_state FROM door_status WHERE device_id='door01' ORDER BY timestamp DESC,status_id DESC LIMIT 1),'UNKNOWN') AS value",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Lock \u00b7 last known",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "CLOSED": {
+                  "text": "CLOSED",
+                  "color": "green",
+                  "index": 0
+                },
+                "OPEN": {
+                  "text": "OPEN",
+                  "color": "orange",
+                  "index": 1
+                },
+                "LOCKED": {
+                  "text": "LOCKED",
+                  "color": "green",
+                  "index": 2
+                },
+                "UNLOCKED": {
+                  "text": "UNLOCKED",
+                  "color": "orange",
+                  "index": 3
+                },
+                "NORMAL": {
+                  "text": "NORMAL",
+                  "color": "green",
+                  "index": 4
+                },
+                "ACTIVE": {
+                  "text": "ACTIVE",
+                  "color": "red",
+                  "index": 5
+                },
+                "ONLINE": {
+                  "text": "ONLINE",
+                  "color": "green",
+                  "index": 6
+                },
+                "OFFLINE": {
+                  "text": "OFFLINE",
+                  "color": "red",
+                  "index": 7
+                },
+                "UNKNOWN": {
+                  "text": "UNKNOWN",
+                  "color": "gray",
+                  "index": 8
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT COALESCE((SELECT lock_state FROM door_status WHERE device_id='door01' ORDER BY timestamp DESC,status_id DESC LIMIT 1),'UNKNOWN') AS value",
+          "queryText": "SELECT COALESCE((SELECT lock_state FROM door_status WHERE device_id='door01' ORDER BY timestamp DESC,status_id DESC LIMIT 1),'UNKNOWN') AS value",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Heartbeat \u00b7 60 s",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "CLOSED": {
+                  "text": "CLOSED",
+                  "color": "green",
+                  "index": 0
+                },
+                "OPEN": {
+                  "text": "OPEN",
+                  "color": "orange",
+                  "index": 1
+                },
+                "LOCKED": {
+                  "text": "LOCKED",
+                  "color": "green",
+                  "index": 2
+                },
+                "UNLOCKED": {
+                  "text": "UNLOCKED",
+                  "color": "orange",
+                  "index": 3
+                },
+                "NORMAL": {
+                  "text": "NORMAL",
+                  "color": "green",
+                  "index": 4
+                },
+                "ACTIVE": {
+                  "text": "ACTIVE",
+                  "color": "red",
+                  "index": 5
+                },
+                "ONLINE": {
+                  "text": "ONLINE",
+                  "color": "green",
+                  "index": 6
+                },
+                "OFFLINE": {
+                  "text": "OFFLINE",
+                  "color": "red",
+                  "index": 7
+                },
+                "UNKNOWN": {
+                  "text": "UNKNOWN",
+                  "color": "gray",
+                  "index": 8
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT CASE WHEN count(*)=0 THEN 'UNKNOWN' WHEN julianday(timestamp)>=julianday('now','-60 seconds') THEN 'ONLINE' ELSE 'OFFLINE' END AS value FROM device_health WHERE device_id='door01'",
+          "queryText": "SELECT CASE WHEN count(*)=0 THEN 'UNKNOWN' WHEN julianday(timestamp)>=julianday('now','-60 seconds') THEN 'ONLINE' ELSE 'OFFLINE' END AS value FROM device_health WHERE device_id='door01'",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Lockout \u00b7 last known",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^value$/",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "CLOSED": {
+                  "text": "CLOSED",
+                  "color": "green",
+                  "index": 0
+                },
+                "OPEN": {
+                  "text": "OPEN",
+                  "color": "orange",
+                  "index": 1
+                },
+                "LOCKED": {
+                  "text": "LOCKED",
+                  "color": "green",
+                  "index": 2
+                },
+                "UNLOCKED": {
+                  "text": "UNLOCKED",
+                  "color": "orange",
+                  "index": 3
+                },
+                "NORMAL": {
+                  "text": "NORMAL",
+                  "color": "green",
+                  "index": 4
+                },
+                "ACTIVE": {
+                  "text": "ACTIVE",
+                  "color": "red",
+                  "index": 5
+                },
+                "ONLINE": {
+                  "text": "ONLINE",
+                  "color": "green",
+                  "index": 6
+                },
+                "OFFLINE": {
+                  "text": "OFFLINE",
+                  "color": "red",
+                  "index": 7
+                },
+                "UNKNOWN": {
+                  "text": "UNKNOWN",
+                  "color": "gray",
+                  "index": 8
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT COALESCE((SELECT CASE event_type WHEN 'LOCKOUT_STARTED' THEN 'ACTIVE' ELSE 'NORMAL' END FROM security_events WHERE device_id='door01' AND event_type IN ('LOCKOUT_STARTED','LOCKOUT_ENDED') ORDER BY timestamp DESC,rowid DESC LIMIT 1),'UNKNOWN') AS value",
+          "queryText": "SELECT COALESCE((SELECT CASE event_type WHEN 'LOCKOUT_STARTED' THEN 'ACTIVE' ELSE 'NORMAL' END FROM security_events WHERE device_id='door01' AND event_type IN ('LOCKOUT_STARTED','LOCKOUT_ENDED') ORDER BY timestamp DESC,rowid DESC LIMIT 1),'UNKNOWN') AS value",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Scans",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 4,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch')",
+          "queryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch')",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Granted",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 4,
+        "w": 4,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND access_result='GRANTED'",
+          "queryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND access_result='GRANTED'",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Denied",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 4,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND access_result='DENIED'",
+          "queryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND access_result='DENIED'",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Blocked",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 4,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND access_result='BLOCKED'",
+          "queryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND access_result='BLOCKED'",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Lockouts",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 4,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT count(*) AS value FROM security_events WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND event_type='LOCKOUT_STARTED'",
+          "queryText": "SELECT count(*) AS value FROM security_events WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND event_type='LOCKOUT_STARTED'",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Over 2 s",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 4,
+        "w": 4,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "yellow"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND response_time_ms>2000",
+          "queryText": "SELECT count(*) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') AND response_time_ms>2000",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Scans per minute",
+      "type": "timeseries",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 11,
+        "h": 8
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 3,
+            "fillOpacity": 15,
+            "showPoints": "always",
+            "axisSoftMin": 0
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT CAST(strftime('%s',timestamp) AS INTEGER)/60*60 AS time,count(*) AS Scans FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') GROUP BY 1 ORDER BY 1",
+          "queryText": "SELECT CAST(strftime('%s',timestamp) AS INTEGER)/60*60 AS time,count(*) AS Scans FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') GROUP BY 1 ORDER BY 1",
+          "timeColumns": [
+            "time"
+          ],
+          "queryType": "time series"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Access results",
+      "type": "piechart",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 11,
+        "y": 8,
+        "w": 8,
+        "h": 8
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "pieType": "donut",
+        "legend": {
+          "showLegend": true,
+          "placement": "right",
+          "displayMode": "table",
+          "values": [
+            "value"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Granted"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Denied"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Blocked"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT count(*) FILTER(WHERE access_result='GRANTED') AS Granted,count(*) FILTER(WHERE access_result='DENIED') AS Denied,count(*) FILTER(WHERE access_result='BLOCKED') AS Blocked FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch')",
+          "queryText": "SELECT count(*) FILTER(WHERE access_result='GRANTED') AS Granted,count(*) FILTER(WHERE access_result='DENIED') AS Denied,count(*) FILTER(WHERE access_result='BLOCKED') AS Blocked FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch')",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Mean response",
+      "type": "gauge",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 19,
+        "y": 8,
+        "w": 5,
+        "h": 8
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "ms",
+          "min": 0,
+          "max": 2500,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1500
+              },
+              {
+                "color": "red",
+                "value": 2001
+              }
+            ]
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT round(avg(response_time_ms),1) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch')",
+          "queryText": "SELECT round(avg(response_time_ms),1) AS value FROM access_logs WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch')",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Latest scans \u00b7 UTC",
+      "type": "table",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 13,
+        "h": 9
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT substr(timestamp,1,19) AS UTC,coalesce(username,'Unknown') AS User,access_result AS Result,failed_attempts AS Failures,response_time_ms AS ms FROM access_logs LEFT JOIN users USING(user_id) WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,log_id DESC LIMIT 20",
+          "queryText": "SELECT substr(timestamp,1,19) AS UTC,coalesce(username,'Unknown') AS User,access_result AS Result,failed_attempts AS Failures,response_time_ms AS ms FROM access_logs LEFT JOIN users USING(user_id) WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,log_id DESC LIMIT 20",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Security events \u00b7 UTC",
+      "type": "table",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 13,
+        "y": 16,
+        "w": 11,
+        "h": 9
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT substr(timestamp,1,19) AS UTC,severity AS Severity,event_type AS Incident FROM security_events WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,rowid DESC LIMIT 20",
+          "queryText": "SELECT substr(timestamp,1,19) AS UTC,severity AS Severity,event_type AS Incident FROM security_events WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,rowid DESC LIMIT 20",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Sensor and lock history \u00b7 UTC",
+      "type": "table",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "securedoor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 7
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "securedoor"
+          },
+          "rawQueryText": "SELECT timestamp AS UTC,door_state AS Door,lock_state AS Lock,event_id AS Event FROM door_status WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,status_id DESC LIMIT 20",
+          "queryText": "SELECT timestamp AS UTC,door_state AS Door,lock_state AS Lock,event_id AS Event FROM door_status WHERE device_id='door01' AND julianday(timestamp) BETWEEN julianday(${__from}/1000.0,'unixepoch') AND julianday(${__to}/1000.0,'unixepoch') ORDER BY timestamp DESC,status_id DESC LIMIT 20",
+          "timeColumns": [],
+          "queryType": "table"
+        }
+      ]
+    }
+  ]
+}
